@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, "phase-2/**"]
+    branches: [main, "phase-2/**", "phase-3/**"]
   pull_request:
     branches: [main]
 
@@ -16,7 +16,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Generate Prisma Client
