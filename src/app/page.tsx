@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, FileText, Image, ScanText, QrCode, Receipt, Layers3 } from "lucide-react";
 
 const tools = [
-  { name: "PDF tools", description: "Merge, split, and compress documents.", icon: FileText, status: "Coming in the MVP" },
+  { name: "PDF Merge & Split", description: "Combine PDF files or extract selected pages.", icon: FileText, status: "Available now" },
   { name: "Image to PDF", description: "Turn images into a clean PDF document.", icon: Image, status: "Available now" },
   { name: "OCR & text extraction", description: "Extract readable text from supported files.", icon: ScanText, status: "Coming in the MVP" },
   { name: "Invoice & receipts", description: "Create professional, printable business documents.", icon: Receipt, status: "Coming in the MVP" },
@@ -62,7 +62,7 @@ export default function Home() {
               <Icon size={22} className="text-[var(--primary)]" />
               <h3 className="mt-4 font-semibold">{name}</h3>
               <p className="mt-2 min-h-12 text-sm leading-6 text-[var(--muted)]">{description}</p>
-              {name === "Image to PDF" ? <Link href="/tools/image-to-pdf" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : name === "QR code generator" ? <Link href="/tools/qr" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : <p className="mt-4 text-xs font-medium text-[var(--primary)]">{status}</p>}
+              {name === "PDF Merge & Split" ? <Link href="/tools/pdf-tools" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : name === "Image to PDF" ? <Link href="/tools/image-to-pdf" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : name === "QR code generator" ? <Link href="/tools/qr" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : <p className="mt-4 text-xs font-medium text-[var(--primary)]">{status}</p>}
             </article>
           ))}
         </div>
