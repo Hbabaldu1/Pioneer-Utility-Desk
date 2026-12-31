@@ -32,6 +32,7 @@ export default function Home() {
             <a href="#tools" className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-semibold text-white shadow-sm transition hover:opacity-90">
               Explore tools <ArrowRight size={17} />
             </a>
+            <a href="/tools/qr" className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--background)]">Try QR generator</a>
             <span className="text-sm text-[var(--muted)]">Free core utilities planned</span>
           </div>
         </div>
