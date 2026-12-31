@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 export function QrGenerator() {
@@ -66,7 +67,7 @@ export function QrGenerator() {
           <>
             <div className="rounded-2xl border border-[var(--border)] bg-white p-3">
               {/* The endpoint returns a generated SVG image, not user-supplied markup. */}
-              <img src={imageUrl} alt="Generated QR code" width={320} height={320} className="h-auto w-full max-w-64" />
+              <Image unoptimized src={imageUrl} alt="Generated QR code" width={320} height={320} className="h-auto w-full max-w-64" />
             </div>
             <p className="mt-4 max-w-full break-all text-xs text-[var(--muted)]">{submittedValue}</p>
             <a href={`/api/tools/qr?${new URLSearchParams({ text: submittedValue, size, download: "1" }).toString()}`} className="mt-5 inline-flex rounded-xl border border-[var(--border)] px-5 py-3 text-sm font-semibold hover:bg-[var(--background)]">
