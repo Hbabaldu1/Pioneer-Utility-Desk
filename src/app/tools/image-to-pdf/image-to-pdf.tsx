@@ -76,7 +76,9 @@ export function ImageToPdf() {
       }
 
       const output = await pdf.save();
-      const blob = new Blob([output], { type: "application/pdf" });
+      const pdfBytes = new ArrayBuffer(output.byteLength);
+      new Uint8Array(pdfBytes).set(output);
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       setDownloadUrl((current) => {
         if (current) URL.revokeObjectURL(current);
