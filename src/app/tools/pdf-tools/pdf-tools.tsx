@@ -107,7 +107,9 @@ export function PdfTools() {
       }
 
       const bytes = await output.save();
-      const blob = new Blob([bytes], { type: "application/pdf" });
+      const pdfBytes = new ArrayBuffer(bytes.byteLength);
+      new Uint8Array(pdfBytes).set(bytes);
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
       setDownloadUrl(URL.createObjectURL(blob));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The PDF operation failed. Check the files and try again.");
