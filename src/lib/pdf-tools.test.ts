@@ -8,7 +8,7 @@ function pdf(name: string, size = 100): File {
 describe("validatePdfFiles", () => {
   it("requires at least two files for merge", () => {
     expect(validatePdfFiles([pdf("one.pdf")], "merge").valid).toBe(false);
-    expect(validatePdfFiles([pdf("one.pdf"), pdf("two.pdf")])).toEqual({ valid: true });
+    expect(validatePdfFiles([pdf("one.pdf"), pdf("two.pdf")], "merge")).toEqual({ valid: true });
   });
 
   it("requires exactly one file for page extraction", () => {
