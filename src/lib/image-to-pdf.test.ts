@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitPageToImage, validateImageFiles } from "./image-to-pdf";
+import { fitPageToImage, isWithinPixelLimit, validateImageFiles } from "./image-to-pdf";
 
 function image(name: string, type: string, size: number): File {
   return new File(["x".repeat(size)], name, { type });
@@ -31,6 +31,11 @@ describe("validateImageFiles", () => {
   it("rejects more than 20 images", () => {
     const files = Array.from({ length: 21 }, (_, i) => image(`${i}.jpg`, "image/jpeg", 10));
     expect(validateImageFiles(files).valid).toBe(false);
+  });
+
+  it("rejects images exceeding the decoded pixel limit", () => {
+    expect(isWithinPixelLimit(8_000, 6_000)).toBe(false);
+    expect(isWithinPixelLimit(4_000, 4_000)).toBe(true);
   });
 
   it("fits oversized dimensions within the PDF page limit", () => {
