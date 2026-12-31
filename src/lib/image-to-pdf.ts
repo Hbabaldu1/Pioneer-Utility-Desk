@@ -35,10 +35,17 @@ export function validateImageFiles(files: readonly File[]): ImageFileValidation 
   return { valid: true };
 }
 
+export function isWithinPixelLimit(width: number, height: number): boolean {
+  return Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0 && width * height <= IMAGE_TO_PDF_LIMITS.maxPixelsPerImage;
+}
+
 export function fitPageToImage(width: number, height: number): {
   width: number;
   height: number;
 } {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    throw new Error("Image dimensions must be positive finite numbers.");
+  }
   const scale = Math.min(
     1,
     IMAGE_TO_PDF_LIMITS.maxPageDimension / width,
