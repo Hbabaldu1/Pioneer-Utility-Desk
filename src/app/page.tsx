@@ -1,21 +1,22 @@
+import Link from "next/link";
 import { ArrowRight, FileText, Image, ScanText, QrCode, Receipt, Layers3 } from "lucide-react";
 
 const tools = [
   { name: "PDF tools", description: "Merge, split, and compress documents.", icon: FileText, status: "Coming in the MVP" },
-  { name: "Image to PDF", description: "Turn images into a clean PDF document.", icon: Image, status: "Coming in the MVP" },
+  { name: "Image to PDF", description: "Turn images into a clean PDF document.", icon: Image, status: "Available now" },
   { name: "OCR & text extraction", description: "Extract readable text from supported files.", icon: ScanText, status: "Coming in the MVP" },
   { name: "Invoice & receipts", description: "Create professional, printable business documents.", icon: Receipt, status: "Coming in the MVP" },
-  { name: "QR code generator", description: "Create QR codes for links and text.", icon: QrCode, status: "Coming in the MVP" },
+  { name: "QR code generator", description: "Create QR codes for links and text.", icon: QrCode, status: "Available now" },
 ];
 
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-6 py-8 sm:px-10">
       <header className="flex items-center justify-between border-b border-[var(--border)] pb-6">
-        <a href="/" className="flex items-center gap-3 font-semibold tracking-tight">
+        <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight">
           <span className="grid size-10 place-items-center rounded-xl bg-[var(--primary)] text-white"><Layers3 size={21} /></span>
           <span>Pioneer <span className="text-[var(--primary)]">Utility Desk</span></span>
-        </a>
+        </Link>
         <span className="rounded-full border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--muted)]">Early development</span>
       </header>
 
@@ -32,7 +33,7 @@ export default function Home() {
             <a href="#tools" className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-semibold text-white shadow-sm transition hover:opacity-90">
               Explore tools <ArrowRight size={17} />
             </a>
-            <a href="/tools/qr" className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--background)]">Try QR generator</a>
+            <Link href="/tools/qr" className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--background)]">Try QR generator</Link>
             <span className="text-sm text-[var(--muted)]">Free core utilities planned</span>
           </div>
         </div>
