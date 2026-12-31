@@ -33,7 +33,7 @@ export default function Home() {
             <a href="#tools" className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-semibold text-white shadow-sm transition hover:opacity-90">
               Explore tools <ArrowRight size={17} />
             </a>
-            <Link href="/tools/qr" className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--background)]">Try QR generator</Link>
+            <Link href="/tools/image-to-pdf" className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--background)]">Try Image to PDF</Link>
             <span className="text-sm text-[var(--muted)]">Free core utilities planned</span>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function Home() {
               <Icon size={22} className="text-[var(--primary)]" />
               <h3 className="mt-4 font-semibold">{name}</h3>
               <p className="mt-2 min-h-12 text-sm leading-6 text-[var(--muted)]">{description}</p>
-              <p className="mt-4 text-xs font-medium text-[var(--primary)]">{status}</p>
+              {name === "Image to PDF" ? <Link href="/tools/image-to-pdf" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : name === "QR code generator" ? <Link href="/tools/qr" className="mt-4 inline-flex text-xs font-semibold text-[var(--primary)] hover:underline">Open tool →</Link> : <p className="mt-4 text-xs font-medium text-[var(--primary)]">{status}</p>}
             </article>
           ))}
         </div>
