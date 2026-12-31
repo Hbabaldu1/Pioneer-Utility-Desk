@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum JobStatus {
+  CREATED
+  UPLOADED
+  QUEUED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING
+  APPROVED
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+model User {
+  id          String        @id @default(cuid())
+  status      UserStatus    @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  identities  Identity[]
+  jobs        Job[]
+  payments    Payment[]
+  entitlements Entitlement[]
+  usage       UsageRecord[]
+}
+
+model Identity {
+  id              String   @id @default(cuid())
+  userId          String
+  provider        String
+  providerSubject String
+  verifiedAt     DateTime?
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+}
+
+model Tool {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  name        String
+  enabled     Boolean       @default(true)
+  configVersion Int         @default(1)
+  createdAt   DateTime      @default(now())
+  jobs        Job[]
+  usage       UsageRecord[]
+}
+
+model Job {
+  id              String    @id @default(cuid())
+  userId          String?
+  toolId          String
+  status          JobStatus @default(CREATED)
+  inputObjectKey  String?
+  outputObjectKey String?
+  inputBytes      BigInt?
+  outputBytes     BigInt?
+  errorCode       String?
+  idempotencyKey  String    @unique
+  createdAt       DateTime  @default(now())
+  startedAt       DateTime?
+  completedAt     DateTime?
+  expiresAt       DateTime
+  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  tool            Tool      @relation(fields: [toolId], references: [id], onDelete: Restrict)
+  usage           UsageRecord[]
+
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+  @@index([toolId, createdAt])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  userId            String
+  provider          String
+  providerPaymentId String?
+  amount            Decimal       @db.Decimal(20, 8)
+  currency          String
+  productCode       String
+  status            PaymentStatus @default(CREATED)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  verifiedAt        DateTime?
+  user              User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  entitlements      Entitlement[]
+
+  @@unique([provider, providerPaymentId])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Entitlement {
+  id              String    @id @default(cuid())
+  userId          String
+  productCode     String
+  sourcePaymentId String?
+  status          String    @default("ACTIVE")
+  startsAt        DateTime  @default(now())
+  expiresAt       DateTime?
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourcePayment   Payment?  @relation(fields: [sourcePaymentId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status, expiresAt])
+  @@index([sourcePaymentId])
+}
+
+model UsageRecord {
+  id        String   @id @default(cuid())
+  userId    String?
+  toolId    String
+  jobId     String?
+  units     Int      @default(1)
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  tool      Tool     @relation(fields: [toolId], references: [id], onDelete: Restrict)
+  job       Job?     @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([toolId, createdAt])
+  @@index([jobId])
+}
