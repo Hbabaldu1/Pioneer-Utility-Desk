@@ -2,7 +2,7 @@
 
 import { PDFDocument } from "pdf-lib";
 import { useEffect, useMemo, useState } from "react";
-import { fitPageToImage, validateImageFiles } from "@/lib/image-to-pdf";
+import { fitPageToImage, IMAGE_TO_PDF_LIMITS, isWithinPixelLimit, validateImageFiles } from "@/lib/image-to-pdf";
 
 export function ImageToPdf() {
   const [files, setFiles] = useState<File[]>([]);
@@ -55,6 +55,12 @@ export function ImageToPdf() {
     try {
       const pdf = await PDFDocument.create();
       for (const file of files) {
+        const bitmap = await createImageBitmap(file);
+        const withinPixelLimit = isWithinPixelLimit(bitmap.width, bitmap.height);
+        bitmap.close();
+        if (!withinPixelLimit) {
+          throw new Error(`Image exceeds the ${IMAGE_TO_PDF_LIMITS.maxPixelsPerImage.toLocaleString()} pixel limit.`);
+        }
         const bytes = await file.arrayBuffer();
         const embedded = file.type === "image/png"
           ? await pdf.embedPng(bytes)
@@ -77,7 +83,7 @@ export function ImageToPdf() {
         return url;
       });
     } catch {
-      setError("The images could not be converted. Check that the files are valid JPG or PNG images and try again.");
+      setError("The images could not be converted. Check the JPG/PNG format and image dimensions, then try again.");
     } finally {
       setWorking(false);
     }
